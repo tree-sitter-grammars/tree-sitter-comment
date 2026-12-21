@@ -48,7 +48,7 @@ const STOP_CHARS = [
   "-",
 ];
 
-module.exports = grammar({
+export default grammar({
   name: "comment",
 
   externals: ($) => [
