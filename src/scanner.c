@@ -18,7 +18,7 @@ static inline bool is_upper(int32_t c) { return c >= 'A' && c <= 'Z'; }
 
 static inline bool is_digit(int32_t c) { return c >= '0' && c <= '9'; }
 
-static inline bool is_newline(int32_t c) { return c == 0 || c == '\n' || c == '\r'; }
+static inline bool is_newline(int32_t c) { return c == '\n' || c == '\r'; }
 
 static inline bool is_space(int32_t c) {
   return c == ' ' || c == '\f' || c == '\t' || c == '\v' || is_newline(c);
@@ -64,7 +64,7 @@ static bool scan_name(TSLexer *lexer) {
 
     unsigned user_length = 0;
     while (lexer->lookahead != ')') {
-      if (is_newline(lexer->lookahead)) {
+      if (is_newline(lexer->lookahead) || lexer->eof(lexer)) {
         return false;
       }
       lexer->advance(lexer, false);
@@ -81,7 +81,7 @@ static bool scan_name(TSLexer *lexer) {
     return false;
   }
   lexer->advance(lexer, false);
-  if (!is_space(lexer->lookahead)) {
+  if (!is_space(lexer->lookahead) && !lexer->eof(lexer)) {
     return false;
   }
 

@@ -114,45 +114,13 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^\\s/'\"`<\\(\\[\\{\\.,:;!\\?\\\\\\}\\]\\)>-]+"
+          "value": "[^\\s\\.,:;!\\?\\\\'\"`\\}\\]\\)>\\/<\\(\\[\\{\\-]+"
         }
       ]
     },
     "_stop_char": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "STRING",
-          "value": "/"
-        },
-        {
-          "type": "STRING",
-          "value": "'"
-        },
-        {
-          "type": "STRING",
-          "value": "\""
-        },
-        {
-          "type": "STRING",
-          "value": "`"
-        },
-        {
-          "type": "STRING",
-          "value": "<"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "STRING",
-          "value": "["
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
         {
           "type": "STRING",
           "value": "."
@@ -183,6 +151,18 @@
         },
         {
           "type": "STRING",
+          "value": "'"
+        },
+        {
+          "type": "STRING",
+          "value": "\""
+        },
+        {
+          "type": "STRING",
+          "value": "`"
+        },
+        {
+          "type": "STRING",
           "value": "}"
         },
         {
@@ -196,6 +176,26 @@
         {
           "type": "STRING",
           "value": ">"
+        },
+        {
+          "type": "STRING",
+          "value": "/"
+        },
+        {
+          "type": "STRING",
+          "value": "<"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "STRING",
+          "value": "{"
         },
         {
           "type": "STRING",
