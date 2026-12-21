@@ -9,6 +9,14 @@
       "required": false,
       "types": [
         {
+          "type": "issue",
+          "named": true
+        },
+        {
+          "type": "name",
+          "named": true
+        },
+        {
           "type": "tag",
           "named": true
         },
@@ -39,23 +47,6 @@
     }
   },
   {
-    "type": "text",
-    "named": false,
-    "fields": {}
-  },
-  {
-    "type": "!",
-    "named": false
-  },
-  {
-    "type": "\"",
-    "named": false
-  },
-  {
-    "type": "'",
-    "named": false
-  },
-  {
     "type": "(",
     "named": false
   },
@@ -64,56 +55,12 @@
     "named": false
   },
   {
-    "type": ",",
-    "named": false
-  },
-  {
-    "type": "-",
-    "named": false
-  },
-  {
-    "type": ".",
-    "named": false
-  },
-  {
-    "type": "/",
-    "named": false
-  },
-  {
     "type": ":",
     "named": false
   },
   {
-    "type": ";",
-    "named": false
-  },
-  {
-    "type": "<",
-    "named": false
-  },
-  {
-    "type": ">",
-    "named": false
-  },
-  {
-    "type": "?",
-    "named": false
-  },
-  {
-    "type": "[",
-    "named": false
-  },
-  {
-    "type": "\\",
-    "named": false
-  },
-  {
-    "type": "]",
-    "named": false
-  },
-  {
-    "type": "`",
-    "named": false
+    "type": "issue",
+    "named": true
   },
   {
     "type": "name",
@@ -126,13 +73,5 @@
   {
     "type": "user",
     "named": true
-  },
-  {
-    "type": "{",
-    "named": false
-  },
-  {
-    "type": "}",
-    "named": false
   }
 ]
