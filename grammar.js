@@ -24,29 +24,7 @@ const END_CHARS = [
   ">",
 ];
 
-const STOP_CHARS = [
-  "/",
-  "'",
-  '"',
-  "`",
-  "<",
-  "(",
-  "[",
-  "{",
-  ".",
-  ",",
-  ":",
-  ";",
-  "!",
-  "?",
-  "\\",
-  "}",
-  "]",
-  ")",
-  ">",
-  // This must be last, so that it isn't interpreted as a range.
-  "-",
-];
+const STOP_CHARS = [...END_CHARS, "/", "<", "(", "[", "{", "-"];
 
 export default grammar({
   name: "comment",
@@ -123,5 +101,5 @@ function notmatching(chars) {
  * Taken from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions#escaping.
  */
 function escapeRegExp(string) {
-  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return string.replace(/[.*+?^${}()|[\]\\\-\/]/g, "\\$&");
 }
