@@ -19,9 +19,24 @@ I have chosen to follow popular conventions for the syntax.
 * Optionally can have an user linked to the tag inside parentheses `()`
 * The name must be followed by `:` and a whitespace
 
+### Names
+
+* Words that follow the same rules as the name of a tag, but aren't part of one,
+  like `TODO` or `FIXME`, are recognized as names if they have at least two characters
+* Upper case words joined by `-` are a single name, like `NOTE-BUG` or `TODO-123`
+* A name can be followed by `-` and other text, like `BUG` in `BUG-Fix`
+
 ### URIs
 
 * http and https links are recognized
+
+### Issue references
+
+* References like `#10` are recognized
+
+Names and issue references must be separated from other text by whitespace or punctuation
+like `.`, `,`, `:`, `(` or `-`; URIs only need to start a word.
+Other text isn't part of the tree.
 
 If you think there are other popular conventions this syntax doesn't cover,
 feel free to open a issue.
@@ -42,33 +57,57 @@ NOTE_BUG: or by `_`.
 
 This will be recognized as a URI
 https://github.com/stsewd/
+
+FIXME this name and #10 are recognized too.
+```
+
+This is parsed as:
+
+```scm
+(source
+  (tag
+    (name))
+  (tag
+    (name)
+    (user))
+  (tag
+    (name))
+  (tag
+    (name))
+  (tag
+    (name))
+  (tag
+    (name)
+    (user))
+  (tag
+    (name))
+  (name)
+  (uri)
+  (name)
+  (issue))
 ```
 
 ## FAQ
 
 ### Can I match a tag that doesn't end in `:`, like `TODO`?
 
-This grammar doesn't provide a specific token for it,
-but you can match it with this query:
+Words like `TODO` are `name` nodes, so this query matches them with or without `:`:
 
 ```scm
-("text" @todo
+((name) @todo
  (#eq? @todo "TODO"))
 ```
 
-### Can I highlight references to issues, PRs, MRs, like `#10` or `!10`?
+To match only tags, use `(tag (name) @todo)`; to match only words without `:`, use `(source (name) @todo)`.
 
-This grammar doesn't provide a specific token for it,
-but you can match it with this query:
+### Can I match a keyword in a hyphenated name, like `TODO-123`?
+
+`TODO-123` is a single `name` node, so `#eq? @todo "TODO"` doesn't match it,
+but you can match the whole name by its prefix:
 
 ```scm
-("text" @issue
- (#match? @issue "^#[0-9]+$"))
-
-;; NOTE: This matches `!10` and `! 10`.
-("text" @symbol . "text" @issue
- (#eq? @symbol "!")
- (#match? @issue "^[0-9]+$"))
+((name) @todo
+ (#match? @todo "^TODO(-|$)"))
 ```
 
 ### I'm using Neovim and don't see all tags highlighted

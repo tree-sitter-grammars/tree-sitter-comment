@@ -27,6 +27,7 @@ DEBUG: thís shoúld wórk with $weird$ symbols
     (name))
   (tag
     (name))
+  (name)
   (tag
     (name))
   (tag
@@ -68,6 +69,7 @@ FIXME(): This isn't a valid tag (user is missing)
   (tag
     (name)
     (user))
+  (name)
   (tag
     (name)
     (user))
@@ -76,7 +78,8 @@ FIXME(): This isn't a valid tag (user is missing)
     (user))
   (tag
     (name)
-    (user)))
+    (user))
+  (name))
 
 ================================================================================
 URIS

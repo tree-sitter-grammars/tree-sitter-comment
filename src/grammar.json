@@ -12,17 +12,25 @@
             "name": "tag"
           },
           {
-            "type": "SYMBOL",
-            "name": "_full_uri"
-          },
-          {
             "type": "ALIAS",
             "content": {
               "type": "SYMBOL",
-              "name": "_text"
+              "name": "_bare_name"
             },
-            "named": false,
-            "value": "text"
+            "named": true,
+            "value": "name"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "uri"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "issue"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_text"
           }
         ]
       }
@@ -31,15 +39,38 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "name"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_tag_name"
+          },
+          "named": true,
+          "value": "name"
         },
         {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_user"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[^()]+"
+                  },
+                  "named": true,
+                  "value": "user"
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
             },
             {
               "type": "BLANK"
@@ -49,218 +80,6 @@
         {
           "type": "STRING",
           "value": ":"
-        }
-      ]
-    },
-    "_user": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "PATTERN",
-            "value": "[^()]+"
-          },
-          "named": true,
-          "value": "user"
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
-    },
-    "_full_uri": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "uri"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_end_char"
-              },
-              "named": false,
-              "value": "text"
-            },
-            {
-              "type": "PATTERN",
-              "value": "\\s"
-            }
-          ]
-        }
-      ]
-    },
-    "uri": {
-      "type": "PATTERN",
-      "value": "https?:\\/\\/([^\\s\\.,:;!\\?\\\\'\"`\\}\\]\\)>]|[\\.,:;!\\?\\\\'\"`\\}\\]\\)>][^\\s\\.,:;!\\?\\\\'\"`\\}\\]\\)>])+"
-    },
-    "_text": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_stop_char"
-        },
-        {
-          "type": "PATTERN",
-          "value": "[^\\s\\.,:;!\\?\\\\'\"`\\}\\]\\)>\\/<\\(\\[\\{\\-]+"
-        }
-      ]
-    },
-    "_stop_char": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "STRING",
-          "value": ","
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        },
-        {
-          "type": "STRING",
-          "value": "!"
-        },
-        {
-          "type": "STRING",
-          "value": "?"
-        },
-        {
-          "type": "STRING",
-          "value": "\\"
-        },
-        {
-          "type": "STRING",
-          "value": "'"
-        },
-        {
-          "type": "STRING",
-          "value": "\""
-        },
-        {
-          "type": "STRING",
-          "value": "`"
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        },
-        {
-          "type": "STRING",
-          "value": "]"
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        },
-        {
-          "type": "STRING",
-          "value": ">"
-        },
-        {
-          "type": "STRING",
-          "value": "/"
-        },
-        {
-          "type": "STRING",
-          "value": "<"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "STRING",
-          "value": "["
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "STRING",
-          "value": "-"
-        }
-      ]
-    },
-    "_end_char": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "STRING",
-          "value": ","
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
-        },
-        {
-          "type": "STRING",
-          "value": "!"
-        },
-        {
-          "type": "STRING",
-          "value": "?"
-        },
-        {
-          "type": "STRING",
-          "value": "\\"
-        },
-        {
-          "type": "STRING",
-          "value": "'"
-        },
-        {
-          "type": "STRING",
-          "value": "\""
-        },
-        {
-          "type": "STRING",
-          "value": "`"
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        },
-        {
-          "type": "STRING",
-          "value": "]"
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        },
-        {
-          "type": "STRING",
-          "value": ">"
         }
       ]
     }
@@ -276,11 +95,27 @@
   "externals": [
     {
       "type": "SYMBOL",
-      "name": "name"
+      "name": "_tag_name"
     },
     {
       "type": "SYMBOL",
-      "name": "invalid_token"
+      "name": "_bare_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "uri"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "issue"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_text"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_error_sentinel"
     }
   ],
   "inline": [],
