@@ -1,8 +1,5 @@
-/log.html
-
 # Rust artifacts
-/target
-build/
+target/
 
 # Node artifacts
 build/
@@ -38,6 +35,7 @@ zig-out/
 
 # Example dirs
 /examples/*/
+/.tests/
 
 # Grammar volatiles
 *.wasm

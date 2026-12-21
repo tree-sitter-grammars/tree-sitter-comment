@@ -1,11 +1,9 @@
 # tree-sitter-comment
 
-[![CI](https://github.com/stsewd/tree-sitter-comment/workflows/CI/badge.svg)](https://github.com/stsewd/tree-sitter-comment/actions?query=workflow%3ACI+branch%3Amaster)
+[![CI](https://github.com/stsewd/tree-sitter-comment/actions/workflows/ci.yaml/badge.svg)](https://github.com/stsewd/tree-sitter-comment/actions/workflows/ci.yaml)
 
 [Tree-sitter](https://github.com/tree-sitter/tree-sitter) grammar for comment tags like `TODO:`, `FIXME(user):`, etc.
 Useful to be embedded inside comments.
-
-Check the playground at <https://stsewd.dev/tree-sitter-comment/>.
 
 ## Syntax
 
